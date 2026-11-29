@@ -1,6 +1,6 @@
-// Drawing: the dusk sky and its drifting clouds, the island's blocks, the planted seeds as they grow,
-// the glowing grown blocks, the beacon and its six sockets, the gardener, the HUD, the aim cell, and the
-// title, paused, won and fallen screens.
+// All the drawing: the dusk sky and its drifting clouds, the island's blocks, planted seeds as they
+// grow, the glowing grown blocks, the beacon with its six sockets, the gardener, the HUD, the aimed
+// cell, and the title, paused, won and fallen screens.
 import {
   AIR, BEACON, BLOCKS, CLOUDTUFT, CRYSTALBLOOM, GOAL_SHARDS, GRASS, HOTBAR, PLAYER, SAND, SEED_KINDS,
   SPROUT, STONE, TILE, VIEW, YOUNG,
@@ -15,7 +15,7 @@ export function formatTime(seconds) {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
-/** Trace a rounded rectangle path, never rounding more than the box allows. */
+/** Trace a rounded rectangle, never rounding by more than the box can take. */
 function roundRect(g, x, y, w, h, r) {
   const rr = Math.min(r, w / 2, h / 2);
   g.beginPath();
@@ -27,7 +27,7 @@ function roundRect(g, x, y, w, h, r) {
   g.closePath();
 }
 
-/** One block in its flat colour with a soft crown; grown blocks carry a glow and a small flower. */
+/** A block as a flat colour with a soft crown; grown blocks add a glow and a little flower. */
 function drawBlock(g, id, sx, sy, size = TILE) {
   const block = BLOCKS[id];
   const k = size / TILE;
@@ -105,7 +105,7 @@ function drawBlock(g, id, sx, sy, size = TILE) {
   }
 }
 
-/** A planted seed: a shoot in its first stage, a taller stem with a bud in its second. */
+/** A planted seed: a shoot in its first stage; a taller stem with a bud in its second. */
 function drawSeed(g, cell, sx, sy) {
   const kind = SEED_KINDS[cell.kind];
   g.fillStyle = 'rgba(40,26,52,0.3)';
@@ -152,7 +152,7 @@ export function createRenderer(canvas) {
   canvas.height = VIEW.height;
   const g = canvas.getContext('2d');
 
-  /** Dusk over the isles: a vertical gradient with a field of faint stars in its upper half. */
+  /** Dusk over the isles: one vertical gradient, with a scatter of faint stars in its upper half. */
   function drawSky() {
     const sky = g.createLinearGradient(0, 0, 0, VIEW.height);
     sky.addColorStop(0, '#150f33');
@@ -172,7 +172,7 @@ export function createRenderer(canvas) {
     g.globalAlpha = 1;
   }
 
-  /** Three layers of soft clouds, drifting faster the lower they sit, barely led by the camera. */
+  /** Three layers of soft cloud, drifting faster the lower they hang, nudged only slightly by the camera. */
   function drawClouds(clock, camera) {
     const layers = [
       { speed: 5, y: 84, scale: 1.4, alpha: 0.18 },
@@ -198,7 +198,7 @@ export function createRenderer(canvas) {
     }
   }
 
-  /** The rift: the dark that swallows the bottom of the frame below the isle. */
+  /** The rift: the dark swallowing the bottom of the frame beneath the isle. */
   function drawVoid(game) {
     const horizon = (game.world.height - 4) * TILE - game.camera.y;
     const rift = g.createLinearGradient(0, horizon - 80, 0, VIEW.height);
@@ -209,7 +209,7 @@ export function createRenderer(canvas) {
     g.fillRect(0, Math.max(0, horizon - 80), VIEW.width, VIEW.height);
   }
 
-  /** The visible cells of the grid, then the shoots growing in them. */
+  /** The grid's visible cells, then any shoots growing inside them. */
   function drawWorld(game) {
     const { world, camera } = game;
     const x0 = Math.floor(camera.x / TILE) - 1;
@@ -231,7 +231,7 @@ export function createRenderer(canvas) {
     }
   }
 
-  /** The beacon arch's beam while it burns, and the six sockets that fill with each shard. */
+  /** The arch's beam when the beacon burns, and its six sockets, filled one per shard. */
   function drawBeacon(game) {
     const b = game.world.state.beacon;
     const sx = (b.x + 0.5) * TILE - game.camera.x;
@@ -272,7 +272,7 @@ export function createRenderer(canvas) {
     }
   }
 
-  /** The gardener: a small hooded figure with a lantern, facing the way it last walked. */
+  /** The gardener: a small hooded figure carrying a lantern, turned the way it last walked. */
   function drawPlayer(game) {
     const b = game.player.body;
     const px = b.x * TILE - game.camera.x;
@@ -307,7 +307,7 @@ export function createRenderer(canvas) {
     }
   }
 
-  /** The cell the pointer aims at, drawn only when it is within reach. */
+  /** Outline the cell under the pointer, only while it is within reach. */
   function drawAim(game, mouse) {
     const cell = game.cellAt(mouse.x, mouse.y);
     if (!game.player.reaches(cell.x, cell.y)) return;
@@ -316,7 +316,7 @@ export function createRenderer(canvas) {
     g.strokeRect(cell.x * TILE - game.camera.x + 1, cell.y * TILE - game.camera.y + 1, TILE - 2, TILE - 2);
   }
 
-  /** Shards counted, the clock, the six hotbar slots with their counts, the hints and the last message. */
+  /** Shard count, clock, the six hotbar slots and their counts, the hint line, and the latest message. */
   function drawHud(game) {
     const { run } = game;
     g.textAlign = 'left';
@@ -387,13 +387,13 @@ export function createRenderer(canvas) {
     }
   }
 
-  /** Dim the world behind a full-screen screen. */
+  /** Darken the world behind a full-screen screen. */
   function veil() {
     g.fillStyle = 'rgba(12,7,26,0.62)';
     g.fillRect(0, 0, VIEW.width, VIEW.height);
   }
 
-  /** The title: name, how the twist works, the controls, and the invitation to start. */
+  /** The title: the name, how the twist works, the controls, and the invitation to begin. */
   function drawTitle() {
     veil();
     g.textAlign = 'center';
@@ -420,7 +420,7 @@ export function createRenderer(canvas) {
     g.fillText('Click to play', VIEW.width / 2, 552);
   }
 
-  /** Paint the whole frame: the world, then the HUD or whichever screen the run is on. */
+  /** Paint one whole frame: the world, then the HUD or whichever screen the run is on. */
   function draw(game, mouse, clock) {
     drawSky();
     drawClouds(clock, game.camera);

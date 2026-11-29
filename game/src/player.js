@@ -1,12 +1,12 @@
-// The gardener: an axis-aligned box that walks, jumps and falls through the block grid, stopped by
-// solid cells one axis at a time, bounced by a Cloudtuft it lands on, and the reach and overlap tests
-// the mouse aims with.
+// The gardener is one axis-aligned box worked through the block grid: it walks, jumps and falls, is
+// stopped by solid cells one axis at a time, is thrown back up by a Cloudtuft it lands on, and offers
+// the reach and overlap tests the pointer aims with.
 import { CLOUDTUFT, PLAYER, WORLD } from './config.js';
 
 export function createPlayer(world) {
   const body = { x: 0, y: 0, vx: 0, vy: 0, onGround: false, facing: 1, bounce: 0 };
 
-  /** Stand the gardener on top of column `x`, centred over it. */
+  /** Put the gardener on top of column `x`, centred over it, at rest. */
   function spawn(x) {
     body.x = x + 0.5 - PLAYER.width / 2;
     body.y = world.topAt(x) - PLAYER.height - 0.01;
@@ -16,7 +16,7 @@ export function createPlayer(world) {
     body.bounce = 0;
   }
 
-  /** Whether the body, placed with its top-left at (x, y), would overlap a solid cell. */
+  /** Whether the box, with its top-left corner at (x, y), would sit over a solid cell. */
   function blocked(x, y) {
     const x0 = Math.floor(x);
     const x1 = Math.floor(x + PLAYER.width - 1e-4);
@@ -26,7 +26,7 @@ export function createPlayer(world) {
     return false;
   }
 
-  /** Advance one step with `move` (-1, 0, 1) and `jump`; true once the body has fallen into the rift. */
+  /** One step with `move` (-1, 0, 1) and `jump`; true once the box has dropped into the rift. */
   function update(dt, move, jump) {
     body.vx = move * PLAYER.speed;
     if (move !== 0) body.facing = move;
@@ -34,7 +34,7 @@ export function createPlayer(world) {
     body.vy = Math.min(body.vy + PLAYER.gravity * dt, 30);
     body.bounce = Math.max(0, body.bounce - dt);
 
-    // Sideways first, then down: a body that walks into a wall stops, but keeps its fall.
+    // Across first, then down: walking into a wall stops the walk without spoiling the fall.
     const nx = body.x + body.vx * dt;
     if (!blocked(nx, body.y)) body.x = nx;
     else body.vx = 0;
@@ -43,7 +43,7 @@ export function createPlayer(world) {
     body.onGround = false;
     if (!blocked(body.x, ny)) body.y = ny;
     else if (body.vy > 0) {
-      // Land: the feet rest on the first solid row, unless that row is a Cloudtuft, which throws the body up.
+      // Land feet-first on the first solid row — unless that row is a Cloudtuft, which flings the body up.
       const feet = Math.floor(ny + PLAYER.height);
       body.y = feet - PLAYER.height - 0.001;
       if (world.get(Math.floor(body.x + PLAYER.width / 2), feet) === CLOUDTUFT) {
@@ -60,14 +60,14 @@ export function createPlayer(world) {
     return body.y > WORLD.height + 2;
   }
 
-  /** Whether a cell is within reach of the body's middle. */
+  /** Whether a cell lies within reach of the middle of the body. */
   function reaches(cx, cy) {
     const mx = body.x + PLAYER.width / 2;
     const my = body.y + PLAYER.height / 2;
     return Math.hypot(cx + 0.5 - mx, cy + 0.5 - my) <= PLAYER.reach;
   }
 
-  /** Whether a cell overlaps the body, so nothing is built or planted inside the gardener. */
+  /** Whether a cell overlaps the body, so that nothing gets built or planted inside the gardener. */
   function overlaps(cx, cy) {
     return cx + 1 > body.x && cx < body.x + PLAYER.width && cy + 1 > body.y && cy < body.y + PLAYER.height;
   }

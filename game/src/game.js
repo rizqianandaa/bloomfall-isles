@@ -1,6 +1,6 @@
-// The rules of a run: the island and the gardener, the carried blocks and seeds, the sky shards, the
-// clock and the beacon. Mining a block can leave its own seed behind, a planted seed grows into its
-// special block, a mature Crystalbloom can leave a Sky Shard, and six shards light the beacon.
+// A run's rules: the island and the gardener, carried blocks and seeds, the sky shards, the clock and
+// the beacon. A mined block may leave its seed, a planted seed becomes its grown block, a full-grown
+// Crystalbloom may give up a Sky Shard, and six shards light the beacon to win.
 import {
   AIR, BEACON, BLOOMWOOD, CLOUDTUFT, CRYSTALBLOOM, DIRT, GOAL_SHARDS, GRASS, HOTBAR, PLAYER, SAND,
   SEED_CHANCE, SHARD_CHANCE, STONE, TILE, VIEW,
@@ -24,7 +24,7 @@ export function createGame(random) {
     dug: 0, planted: 0,
   };
 
-  /** A fresh island, a fresh gardener, and the handful of dirt and one grass seed a run starts with. */
+  /** A new island, a new gardener, and the few blocks plus one grass seed a run starts with. */
   function reset() {
     world.generate();
     player.spawn(world.state.beacon.x);
@@ -35,13 +35,13 @@ export function createGame(random) {
     follow(1);
   }
 
-  /** Say a line of feedback over the hotbar for a moment. */
+  /** Show a short line of feedback above the hotbar for a while. */
   function say(text) {
     run.message = text;
     run.messageTime = 2.4;
   }
 
-  /** Ease the camera toward the gardener, kept inside the world. */
+  /** Glide the camera toward the gardener, never past the island's edges. */
   function follow(rate) {
     const b = player.body;
     const tx = (b.x + PLAYER.width / 2) * TILE - VIEW.width / 2;
@@ -52,12 +52,12 @@ export function createGame(random) {
     camera.y = Math.max(0, Math.min(world.height * TILE - VIEW.height, camera.y));
   }
 
-  /** The cell under a point of the screen. */
+  /** The cell a screen point falls in. */
   function cellAt(px, py) {
     return { x: Math.floor((px + camera.x) / TILE), y: Math.floor((py + camera.y) / TILE) };
   }
 
-  /** Mine a cell and take whatever it leaves, or say why nothing is left. */
+  /** Mine a cell and keep what it leaves; when nothing is left, say so. */
   function digAt(cx, cy) {
     if (!player.reaches(cx, cy)) return false;
     const id = world.get(cx, cy);
@@ -96,7 +96,7 @@ export function createGame(random) {
     return true;
   }
 
-  /** Use the selected hotbar slot on a cell: place a block, or plant a seed over dirt or grass. */
+  /** Apply the chosen hotbar slot to a cell: build with a block, or sow a seed over dirt or grass. */
   function useAt(cx, cy) {
     const slot = HOTBAR[run.slot];
     if (!player.reaches(cx, cy)) return false;
@@ -124,7 +124,7 @@ export function createGame(random) {
     return true;
   }
 
-  /** The beacon: six shards light it and win the run, though the gardener may keep exploring. */
+  /** The beacon: six shards light it and win the run, though the gardener may wander on afterwards. */
   function interact() {
     const b = world.state.beacon;
     const mx = player.body.x + PLAYER.width / 2;
@@ -147,7 +147,7 @@ export function createGame(random) {
     return true;
   }
 
-  /** One step of play. */
+  /** A single step of play. */
   function step(dt, controls) {
     if (run.mode !== MODE_PLAY) return;
     run.time += dt;

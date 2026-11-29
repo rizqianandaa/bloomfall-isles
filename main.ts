@@ -1,11 +1,11 @@
-// Bloomfall Isles hands itself in from here. The game is plain static files under game/: a desktop
-// browser opens game/index.html with no build step and no network request. screenshots/ holds the four
-// renders its maker took of the game, the first by name the cover.
+// This is where Bloomfall Isles hands itself in. The game itself is plain static files in game/: a
+// desktop browser opens game/index.html directly, with no build step and no network. screenshots/ keeps
+// the four renders its maker took, the first by name being the cover.
 //
-// This program copies game/ and screenshots/ into the output directory the grader reads, then writes
-// dossier.json there with make.fun's own library. The gate builds that dossier again from the same
-// files with its own copy of the library and compares the two byte for byte, so the file has to come
-// from buildDossier and nothing else.
+// The program copies game/ and screenshots/ into the output directory the grader reads, then writes
+// dossier.json there using make.fun's own library. The gate builds that dossier once more from the same
+// files with its own copy of the library and compares the two byte for byte, so the file must come from
+// buildDossier and from nothing else.
 //
 //   node serve.ts                                            play it on http://localhost:8080
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts       hand it in on this machine
@@ -29,8 +29,8 @@ const repository = fileURLToPath(new URL('.', import.meta.url));
 const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /**
- * The caps the scorer's own reference/gate.json holds an entry to: the dossier's text budget, at most
- * four screenshots of 256 KiB, and game/ within 993 files and directories, 48 MiB and 1,000-byte paths.
+ * The caps the scorer's own reference/gate.json imposes on an entry: the dossier's text budget, at most
+ * four screenshots of 256 KiB each, and game/ inside 993 files and directories, 48 MiB and 1,000-byte paths.
  */
 const CAPS: DossierCaps = {
   text_max_bytes: 163840,
@@ -61,7 +61,7 @@ function listFolder(path: string): import('node:fs').Dirent[] {
   }
 }
 
-/** Walk game/ the way the gate does: every file and directory an entry, the files' bytes summed. */
+/** Walk game/ as the gate does: every file and directory an entry, with the files' bytes summed. */
 function walkGame(gameDir: string): { entries: number; bytes: number; paths: Map<string, number> } {
   const found = { entries: 0, bytes: 0, paths: new Map<string, number>() };
   const pending: string[] = [''];
@@ -143,7 +143,7 @@ function refusals(dir: string, caps: DossierCaps): string[] {
   return reasons;
 }
 
-/** Write the entry: game/ and screenshots/ copied, then the dossier the library builds from them. */
+/** Write the entry: copy game/ and screenshots/, then the dossier the library builds from them. */
 function handIn(): void {
   mkdirSync(output, { recursive: true });
   cpSync(join(repository, 'game'), join(output, 'game'), { recursive: true });

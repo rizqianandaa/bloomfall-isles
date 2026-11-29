@@ -1,5 +1,5 @@
-// The seeded random number generator (mulberry32) the whole game draws from: one seed decides the
-// island's shape, which digs leave a seed behind, and therefore what the screenshots show.
+// The game's one source of chance: mulberry32 over a seed. That single number decides the island's
+// shape, whether a dig leaves a seed behind, and so exactly what the four screenshots show.
 
 export function createRandom(seed) {
   let a = seed | 0;

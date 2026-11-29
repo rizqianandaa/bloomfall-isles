@@ -1,6 +1,7 @@
-// Keyboard and mouse. Held keys walk and jump, the pointer aims at a cell, left click mines and right
-// click builds or plants, 1 to 6 pick a hotbar slot and E lights the beacon. One-shot presses are
-// queued as bit flags and taken once by the loop, so a tap is never lost between frames.
+// What the player does: held keys walk and jump, the pointer aims at a cell, left click mines, right
+// click builds or plants, 1 to 6 choose a hotbar slot, and E lights the beacon. Taps that only matter
+// once (confirm, pause, interact) are queued as bit flags and read once per step, so none is dropped
+// between frames.
 
 export const ACTION_CONFIRM = 1;
 export const ACTION_PAUSE = 2;
@@ -41,7 +42,7 @@ export function createInput(canvas, view) {
 
   return {
     mouse,
-    /** -1, 0 or 1: which way the held keys walk. */
+    /** Where the held keys walk: -1, 0 or 1. */
     move() {
       const left = held.has('KeyA') || held.has('ArrowLeft');
       const right = held.has('KeyD') || held.has('ArrowRight');
@@ -55,7 +56,7 @@ export function createInput(canvas, view) {
       slot = -1;
       return taken;
     },
-    /** The clicks held since the last step; each is spent once, so holding mines one block a step. */
+    /** The clicks buffered since the last step, spent once, so a held button mines one block a step. */
     takeClicks() {
       const clicks = { dig: mouse.dig, place: mouse.place };
       mouse.dig = false;
