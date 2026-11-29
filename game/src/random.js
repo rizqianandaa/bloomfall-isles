@@ -1,5 +1,5 @@
-// A small seeded random number generator (mulberry32): the same seed gives the same island, the same
-// seed drops and the same screenshots.
+// The seeded random number generator (mulberry32) the whole game draws from: one seed decides the
+// island's shape, which digs leave a seed behind, and therefore what the screenshots show.
 
 export function createRandom(seed) {
   let a = seed | 0;

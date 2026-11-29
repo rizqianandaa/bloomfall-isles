@@ -40,7 +40,7 @@ const CAPS: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-/** How a run went wrong, in the words a person can act on. */
+/** How a walk went wrong in a way a person can act on. */
 class Refused extends Error {}
 
 const count = (value: number): string => value.toLocaleString('en-US');

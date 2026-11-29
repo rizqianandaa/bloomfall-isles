@@ -1,7 +1,7 @@
-// The block grid: generation of one floating island (grass over dirt over stone, a sandy rim, sand
-// pockets and the beacon arch at its centre), reading and writing cells, digging and placing, the
-// twist's planted seeds growing through three stages, and sand that nothing holds up falling.
-import { AIR, BEACON, BLOCKS, CRYSTALBLOOM, DIRT, GRASS, GROW_SECONDS, SAND, SEED_KINDS, SPROUT, STONE, WORLD, YOUNG } from './config.js';
+// The block grid: one floating island's generation (grass over dirt over stone, a sandy rim, sand
+// pockets, and the beacon arch at the centre), reading and writing cells, digging and placing, the
+// twist's planted seeds growing through three stages, and the loose sand that falls when nothing holds it.
+import { AIR, BEACON, BLOCKS, CRYSTALBLOOM, DIRT, FALL_EVERY, GRASS, GROW_SECONDS, SAND, SEED_KINDS, SPROUT, STONE, WORLD, YOUNG } from './config.js';
 
 export function createWorld(random) {
   const w = WORLD.width;
@@ -19,7 +19,10 @@ export function createWorld(random) {
   };
   const solid = (x, y) => BLOCKS[get(x, y)].solid;
 
-  /** Build the island: a rounded body of stone under a dirt crust and a grass top, wide in the middle and tapering into the rift. */
+  /**
+   * Build the island: a rounded body of stone under a dirt crust and a grass top, widest at the middle
+   * and tapering away into the rift, with sand pockets in the crust and the beacon arch at the centre.
+   */
   function generate() {
     cells.fill(AIR);
     growth.clear();
@@ -43,7 +46,7 @@ export function createWorld(random) {
         set(x, y, id);
       }
     }
-    // Sand pockets in the crust, so every kind of seed is a short dig away.
+    // Sand pockets in the crust, so every kind of seed is only a short dig away.
     for (let pocket = 0; pocket < 8; pocket += 1) {
       const px = 6 + Math.floor(random() * (w - 12));
       const base = state.surface[px];
@@ -52,7 +55,7 @@ export function createWorld(random) {
         for (let dy = 2; dy <= 3; dy += 1) if (get(px + dx, base + dy) === DIRT) set(px + dx, base + dy, SAND);
       }
     }
-    // The beacon: an arch over the centre, its pillars lifted so the player walks under it, and a
+    // The beacon: an arch over the centre, its pillars lifted so the gardener walks under it, and a
     // bar across the top where its six sockets sit.
     const gy = state.surface[cx];
     for (const px of [cx - 3, cx + 3]) {
@@ -63,25 +66,27 @@ export function createWorld(random) {
     state.beacon = { x: cx, y: gy - 4, lit: false };
   }
 
-  /** Dig a cell: the block that was there (grass digs out as dirt), or AIR when nothing could be dug. A shoot above the hole goes with it. */
+  /**
+   * Dig a cell and return the block that was there (or AIR when nothing could be dug). A shoot above
+   * the hole goes with it, since it no longer has soil to stand in.
+   */
   function dig(x, y) {
     const id = get(x, y);
     if (!inside(x, y) || id === AIR || id === BEACON) return AIR;
     set(x, y, AIR);
     growth.delete(index(x, y));
-    const above = index(x, y - 1);
-    if (growth.delete(above)) set(x, y - 1, AIR);
+    if (growth.delete(index(x, y - 1))) set(x, y - 1, AIR);
     return id;
   }
 
-  /** Place a carried block in an empty cell; false when the cell is taken. */
+  /** Place a carried block in an empty cell; false when the cell is already taken. */
   function place(x, y, id) {
     if (!inside(x, y) || get(x, y) !== AIR) return false;
     set(x, y, id);
     return true;
   }
 
-  /** Plant a seed of `kind` in an empty cell over dirt or grass: the twist. It grows in place through three stages. */
+  /** Plant a seed of `kind` in an empty cell over dirt or grass — the twist. It grows in place. */
   function plant(x, y, kind) {
     if (!inside(x, y) || get(x, y) !== AIR) return false;
     const below = get(x, y + 1);
@@ -91,7 +96,7 @@ export function createWorld(random) {
     return true;
   }
 
-  /** Advance every planted seed and let loose blocks fall. */
+  /** Advance every planted seed one step, then let the loose blocks fall. */
   function tick(dt) {
     for (const [key, cell] of growth) {
       cell.timer += dt;
@@ -111,13 +116,14 @@ export function createWorld(random) {
   /** The twist's other half: every loose block with air under it drops a tile. Returns how many fell. */
   function settle(dt) {
     state.fallClock += dt;
-    if (state.fallClock < 0.12) return 0;
-    state.fallClock -= 0.12;
+    if (state.fallClock < FALL_EVERY) return 0;
+    state.fallClock -= FALL_EVERY;
     let fell = 0;
     for (let y = h - 2; y >= 0; y -= 1) {
       for (let x = 0; x < w; x += 1) {
         const id = get(x, y);
         if (!BLOCKS[id].loose) continue;
+        // A shoot growing in the cell below holds the block up, as any block would.
         if (get(x, y + 1) !== AIR || growth.has(index(x, y + 1))) continue;
         set(x, y + 1, id);
         set(x, y, AIR);
@@ -127,7 +133,7 @@ export function createWorld(random) {
     return fell;
   }
 
-  /** The top solid cell of column x, where a body stands. */
+  /** The topmost solid cell of column x, which is where a body stands. */
   function topAt(x) {
     for (let y = 0; y < h; y += 1) if (solid(x, y)) return y;
     return WORLD.surface;

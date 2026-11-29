@@ -1,6 +1,6 @@
-// Keyboard and mouse. Held keys walk and jump; the mouse aims at a cell; left click mines and right
-// click builds or plants; 1 to 6 pick a hotbar slot; E lights the beacon. One-shot presses are queued
-// as bit flags and taken once by the loop.
+// Keyboard and mouse. Held keys walk and jump, the pointer aims at a cell, left click mines and right
+// click builds or plants, 1 to 6 pick a hotbar slot and E lights the beacon. One-shot presses are
+// queued as bit flags and taken once by the loop, so a tap is never lost between frames.
 
 export const ACTION_CONFIRM = 1;
 export const ACTION_PAUSE = 2;
@@ -22,6 +22,7 @@ export function createInput(canvas, view) {
   });
   window.addEventListener('keyup', (event) => held.delete(event.code));
   window.addEventListener('blur', () => held.clear());
+
   canvas.addEventListener('contextmenu', (event) => event.preventDefault());
   canvas.addEventListener('pointermove', (event) => {
     const box = canvas.getBoundingClientRect();
@@ -40,6 +41,7 @@ export function createInput(canvas, view) {
 
   return {
     mouse,
+    /** -1, 0 or 1: which way the held keys walk. */
     move() {
       const left = held.has('KeyA') || held.has('ArrowLeft');
       const right = held.has('KeyD') || held.has('ArrowRight');
@@ -53,6 +55,7 @@ export function createInput(canvas, view) {
       slot = -1;
       return taken;
     },
+    /** The clicks held since the last step; each is spent once, so holding mines one block a step. */
     takeClicks() {
       const clicks = { dig: mouse.dig, place: mouse.place };
       mouse.dig = false;

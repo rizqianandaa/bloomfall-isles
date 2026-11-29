@@ -1,5 +1,6 @@
-// Every tuning number of Bloomfall Isles in one place: the world's size, the blocks, the three seed
-// kinds and what they grow into, the player's body and speed, and the shards the beacon wants.
+// One place for every tuning number of Bloomfall Isles: the world's size and the fixed step, the block
+// kinds, the three seeds and what each grows into, how long a shoot takes, the hotbar, the drop chances,
+// the shards the beacon wants and the gardener's own body.
 
 /** The fixed simulation step, in seconds. */
 export const STEP = 1 / 60;
@@ -7,7 +8,7 @@ export const STEP = 1 / 60;
 export const VIEW = { width: 1280, height: 720 };
 /** One tile on screen, in pixels. */
 export const TILE = 32;
-/** The world, in tiles: a floating island with open sky and the rift beneath it. */
+/** The world, in tiles: a floating island with open sky above and the rift beneath. */
 export const WORLD = { width: 64, height: 46, surface: 15 };
 
 export const AIR = 0;
@@ -22,7 +23,11 @@ export const BEACON = 8;
 export const SPROUT = 9;
 export const YOUNG = 10;
 
-/** Each block kind: its name, colour, whether it is solid, and the two rules the twist adds. */
+/**
+ * Every block kind in id order: its name, whether it is solid, its colour, and the traits the twist
+ * gives it — a glowing grown block, a loose block that falls, a bouncy block, or the seed a dig of it
+ * can leave behind.
+ */
 export const BLOCKS = [
   { name: 'Sky', solid: false, color: null },
   { name: 'Grass', solid: true, color: '#4f9c46', seed: 'grass' },
@@ -37,20 +42,20 @@ export const BLOCKS = [
   { name: 'Young shoot', solid: false, color: null },
 ];
 
-/** The three seeds: the block a mature one becomes and the colours its shoot is drawn in. */
+/** The three seeds: the block a mature one becomes, and the two colours its shoot is drawn in. */
 export const SEED_KINDS = {
   grass: { name: 'Grass Seed', mature: BLOOMWOOD, grow: '#84e6a2', bud: '#4f9c46' },
   stone: { name: 'Stone Seed', mature: CRYSTALBLOOM, grow: '#a8c4ff', bud: '#3f5cb8' },
   sand: { name: 'Sand Seed', mature: CLOUDTUFT, grow: '#f2ebc8', bud: '#e0c98a' },
 };
 
-/** How long each stage of a planted seed lasts, in seconds: sprout, then young, then mature. */
+/** How long each stage of a planted seed lasts, in seconds: first the shoot, then the young stem. */
 export const GROW_SECONDS = [1.8, 2.4];
 
-/** Every this many seconds each loose block with air under it falls one tile. */
+/** Every this many seconds a loose block with air beneath it drops one tile. */
 export const FALL_EVERY = 0.12;
 
-/** The six hotbar slots: blocks to build with, then the three seeds to plant. */
+/** The six hotbar slots, in order: three blocks to build with, then the three seeds to plant. */
 export const HOTBAR = [
   { name: 'Dirt', type: 'block', id: DIRT },
   { name: 'Stone', type: 'block', id: STONE },
@@ -60,10 +65,10 @@ export const HOTBAR = [
   { name: 'Sand Seed', type: 'seed', kind: 'sand' },
 ];
 
-/** How often a mined block leaves a seed behind, and how often a mature crystal leaves a shard. */
+/** How often a mined block leaves a seed of its kind, and how often a mined crystal leaves a shard. */
 export const SEED_CHANCE = { grass: 0.4, stone: 0.5, sand: 0.55 };
 export const SHARD_CHANCE = 0.6;
 
-/** The shards the beacon wants, and the player: body, speed, jump, gravity and reach. */
+/** The shards the beacon wants, and the gardener: body size, walk speed, jump, gravity, reach, bounce. */
 export const GOAL_SHARDS = 6;
 export const PLAYER = { width: 0.75, height: 1.7, speed: 6.2, jump: 11.8, gravity: 32, reach: 5, bounce: 17 };

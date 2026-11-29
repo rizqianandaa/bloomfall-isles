@@ -1,10 +1,10 @@
-// The screenshot scenes behind ?shot=start|play|grow|beacon. Each starts a fresh island from the seed
-// and plays the real rules forward: real seeds are planted in real soil, real time passes so they grow
+// The scenes behind ?shot=start|play|grow|beacon. Each begins from a fresh island of the given seed and
+// plays the real rules forward: real seeds are planted in real soil, real time passes so they grow
 // through their stages, and the beacon's sockets fill from the shards a run has gathered.
-import { GOAL_SHARDS, STEP } from './config.js';
+import { DIRT, GOAL_SHARDS, SAND, STEP, STONE } from './config.js';
 import { MODE_PLAY, MODE_TITLE } from './game.js';
 
-/** Hold the controls for `seconds` of play. */
+/** Hold a fixed set of controls for `seconds` of real play steps. */
 function play(game, seconds, controls) {
   for (let t = 0; t < seconds; t += STEP) {
     game.step(STEP, { move: 0, jump: false, slot: -1, dig: false, place: false, mouse: { x: 0, y: 0 }, ...controls });
@@ -12,7 +12,7 @@ function play(game, seconds, controls) {
 }
 
 /**
- * Set `game` to the named scene (start, play, grow or beacon; any other name is start).
+ * Set `game` to the named scene: start (the title), play, grow or beacon. Any other name is the title.
  */
 export function stageShot(name, game) {
   game.reset();
@@ -27,7 +27,7 @@ export function stageShot(name, game) {
   player.spawn(cx - 10);
   play(game, 0.4, {});
 
-  // A garden planted on the isle's real ground: a seed of each kind, and more stone seeds to the west.
+  // A garden on the isle's real ground: one seed of each kind near the arch, and stone seeds to the west.
   const garden = [
     [cx + 4, 'grass'],
     [cx + 5, 'stone'],
@@ -39,11 +39,12 @@ export function stageShot(name, game) {
   run.seeds.grass = 2;
   run.seeds.stone = 1;
   run.seeds.sand = 1;
-  run.carried[2] = 3;
-  run.carried[3] = 2;
-  run.carried[4] = 1;
+  run.carried[DIRT] = 3;
+  run.carried[STONE] = 2;
+  run.carried[SAND] = 1;
 
   if (name === 'grow') {
+    // The shoots have come up but nothing has matured yet: the twist caught mid-growth.
     play(game, 1.1, {});
     run.shards = 1;
     run.time = 74;

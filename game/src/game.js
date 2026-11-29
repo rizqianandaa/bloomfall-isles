@@ -1,9 +1,9 @@
 // The rules of a run: the island and the gardener, the carried blocks and seeds, the sky shards, the
-// clock and the beacon. Mining a block can leave its seed, a planted seed grows into its special
-// block, a mature Crystalbloom can leave a Sky Shard, and six shards light the beacon.
+// clock and the beacon. Mining a block can leave its own seed behind, a planted seed grows into its
+// special block, a mature Crystalbloom can leave a Sky Shard, and six shards light the beacon.
 import {
   AIR, BEACON, BLOOMWOOD, CLOUDTUFT, CRYSTALBLOOM, DIRT, GOAL_SHARDS, GRASS, HOTBAR, PLAYER, SAND,
-  SEED_CHANCE, SHARD_CHANCE, STONE, TILE, VIEW, WORLD,
+  SEED_CHANCE, SHARD_CHANCE, STONE, TILE, VIEW,
 } from './config.js';
 import { createWorld } from './world.js';
 import { createPlayer } from './player.js';
@@ -24,6 +24,7 @@ export function createGame(random) {
     dug: 0, planted: 0,
   };
 
+  /** A fresh island, a fresh gardener, and the handful of dirt and one grass seed a run starts with. */
   function reset() {
     world.generate();
     player.spawn(world.state.beacon.x);
@@ -34,6 +35,7 @@ export function createGame(random) {
     follow(1);
   }
 
+  /** Say a line of feedback over the hotbar for a moment. */
   function say(text) {
     run.message = text;
     run.messageTime = 2.4;
@@ -55,7 +57,7 @@ export function createGame(random) {
     return { x: Math.floor((px + camera.x) / TILE), y: Math.floor((py + camera.y) / TILE) };
   }
 
-  /** Mine a cell and take what it leaves: dirt, stone or sand, a seed of its kind, or a shard from a crystal. */
+  /** Mine a cell and take whatever it leaves, or say why nothing is left. */
   function digAt(cx, cy) {
     if (!player.reaches(cx, cy)) return false;
     const id = world.get(cx, cy);
@@ -122,7 +124,7 @@ export function createGame(random) {
     return true;
   }
 
-  /** The beacon: six shards light it, and the run is won (the player may keep building). */
+  /** The beacon: six shards light it and win the run, though the gardener may keep exploring. */
   function interact() {
     const b = world.state.beacon;
     const mx = player.body.x + PLAYER.width / 2;
