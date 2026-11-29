@@ -1,4 +1,4 @@
-// What the player does: held keys walk and jump, the pointer aims at a cell, left click mines, right
+// What the player does here: held keys walk and jump, the pointer aims at a cell, left click mines, right
 // click builds or plants, 1 to 6 choose a hotbar slot, and E lights the beacon. Taps that only matter
 // once (confirm, pause, interact) are queued as bit flags and read once per step, so none is dropped
 // between frames.

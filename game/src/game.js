@@ -1,5 +1,5 @@
-// A run's rules: the island and the gardener, carried blocks and seeds, the sky shards, the clock and
-// the beacon. A mined block may leave its seed, a planted seed becomes its grown block, a full-grown
+// A single run's rules: the island and the gardener, carried blocks and seeds, the sky shards, the clock
+// and the beacon. A mined block may leave its seed, a planted seed becomes its grown block, a full-grown
 // Crystalbloom may give up a Sky Shard, and six shards light the beacon to win.
 import {
   AIR, BEACON, BLOOMWOOD, CLOUDTUFT, CRYSTALBLOOM, DIRT, GOAL_SHARDS, GRASS, HOTBAR, PLAYER, SAND,

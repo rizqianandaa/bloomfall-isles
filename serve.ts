@@ -1,4 +1,4 @@
-// A small static server for game/, using Node 22's standard library only, so an entry can be played
+// A small static server over game/, using only Node 22's standard library, so an entry can be played
 // locally with no build step: `node serve.ts` serves game/ at http://localhost:8080. It sends the MIME
 // types a browser game needs, refuses any path that climbs out of game/, and does nothing else clever:
 // this is a development convenience, not a web server for the internet.

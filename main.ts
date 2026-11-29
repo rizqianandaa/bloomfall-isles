@@ -1,4 +1,4 @@
-// This is where Bloomfall Isles hands itself in. The game itself is plain static files in game/: a
+// This is where Bloomfall Isles hands itself over. The game itself is plain static files in game/: a
 // desktop browser opens game/index.html directly, with no build step and no network. screenshots/ keeps
 // the four renders its maker took, the first by name being the cover.
 //

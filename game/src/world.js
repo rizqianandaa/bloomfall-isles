@@ -1,6 +1,7 @@
-// The block grid: generating one floating island (grass over dirt over stone, a sandy rim, scattered
-// sand pockets and the beacon arch at the centre), reading and writing cells, digging and placing, the
-// twist's seeds growing where they were planted, and the loose sand that drops when nothing holds it.
+// The block grid itself: generating one floating island (grass over dirt over stone, a sandy rim,
+// scattered sand pockets and the beacon arch at the centre), reading and writing cells, digging and
+// placing, the twist's seeds growing where they were planted, and the loose sand that drops when
+// nothing holds it.
 import { AIR, BEACON, BLOCKS, CRYSTALBLOOM, DIRT, FALL_EVERY, GRASS, GROW_SECONDS, SAND, SEED_KINDS, SPROUT, STONE, WORLD, YOUNG } from './config.js';
 
 export function createWorld(random) {

@@ -1,4 +1,4 @@
-// The game's one source of chance: mulberry32 over a seed. That single number decides the island's
+// The game's sole source of chance: mulberry32 over a seed. That single number decides the island's
 // shape, whether a dig leaves a seed behind, and so exactly what the four screenshots show.
 
 export function createRandom(seed) {

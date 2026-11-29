@@ -1,4 +1,4 @@
-// Booting, and the one loop: each frame reads input, the game advances in fixed 1/60 s steps, and the
+// Booting, and the single loop: each frame reads input, the game advances in fixed 1/60 s steps, and the
 // renderer paints what is there. Around that sit the title, play, paused, won and fallen screens.
 //
 // ?seed=N pins the island. ?shot=start|play|grow|beacon (with &seed=N) stages that scene rather than

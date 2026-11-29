@@ -1,4 +1,4 @@
-// Bloomfall Isles' tuning, all in one place: the island's dimensions and the fixed step, the block ids,
+// Bloomfall Isles' tuning, gathered here: the island's dimensions and the fixed step, the block ids,
 // the three seed kinds and the block each one becomes, the growth timings, the hotbar, the drop odds,
 // the beacon's goal and the gardener's own measurements.
 

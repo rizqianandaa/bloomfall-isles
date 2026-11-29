@@ -1,5 +1,5 @@
-// The scenes behind ?shot=start|play|grow|beacon. Each starts from a fresh island of the chosen seed and
-// then uses the real rules: seeds are sown in real soil, real steps pass so they grow stage by stage,
+// The four scenes behind ?shot=start|play|grow|beacon. Each starts from a fresh island of the chosen seed
+// and then uses the real rules: seeds are sown in real soil, real steps pass so they grow stage by stage,
 // and the beacon's sockets fill with the shards a run has gathered.
 import { DIRT, GOAL_SHARDS, SAND, STEP, STONE } from './config.js';
 import { MODE_PLAY, MODE_TITLE } from './game.js';

@@ -1,4 +1,4 @@
-// All the drawing: the dusk sky and its drifting clouds, the island's blocks, planted seeds as they
+// All of the drawing: the dusk sky and its drifting clouds, the island's blocks, planted seeds as they
 // grow, the glowing grown blocks, the beacon with its six sockets, the gardener, the HUD, the aimed
 // cell, and the title, paused, won and fallen screens.
 import {

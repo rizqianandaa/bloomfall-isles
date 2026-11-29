@@ -1,4 +1,4 @@
-// The gardener is one axis-aligned box worked through the block grid: it walks, jumps and falls, is
+// The gardener is a single axis-aligned box worked through the block grid: it walks, jumps and falls, is
 // stopped by solid cells one axis at a time, is thrown back up by a Cloudtuft it lands on, and offers
 // the reach and overlap tests the pointer aims with.
 import { CLOUDTUFT, PLAYER, WORLD } from './config.js';
